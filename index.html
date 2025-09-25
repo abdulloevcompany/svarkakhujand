@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <base target="_self" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Svarka Khujand - Сварочные работы и кованые изделия</title>
+    <meta
+      name="description"
+      content="Профессиональные сварочные работы и изготовление кованых изделий: решётки, перила, ворота, навесы, металлоконструкции. Индивидуальный подход и гарантия качества."
+    />
+    <meta
+      name="keywords"
+      content="сварочные работы, кованые изделия, решётки, перила, ворота, навесы, металлоконструкции"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1e3a8a", // насыщенный синий для кнопок и ссылок
+              secondary: "#2563eb", // более яркий синий для hover и акцентов
+              accent: "#f97316", // оранжево-красный для важных элементов
+              dark: "#111827", // тёмный фон и текст
+              light: "#f9fafb", // светлый фон для секций и карточек
+              muted: "#6b7280", // дополнительный нейтральный цвет для текста и иконок
+            },
+            fontFamily: {
+              sans: ["Roboto", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .lang-active {
+        font-weight: 600;
+        color: #2f8bf5;
+      }
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+      .testimonial-card {
+        transition: all 0.3s ease;
+      }
+      .testimonial-card:hover {
+        transform: scale(1.02);
+      }
+      .floating-btn {
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .faq-item {
+        transition: all 0.3s ease;
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .faq-active .faq-answer {
+        max-height: 500px;
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-white text-gray-800">
+    <!-- Плавающая кнопка WhatsApp -->
+    <a
+      href="https://wa.me/992927073323"
+      class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-lg floating-btn"
+      aria-label="Написать в WhatsApp"
+    >
+      <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Плавающая кнопка Telegram -->
+    <a
+      href="https://t.me/svarkakhujand"
+      class="fixed bottom-24 right-6 z-50 w-14 h-14 bg-blue-500 text-white rounded-full flex items-center justify-center shadow-lg floating-btn"
+      aria-label="Написать в Telegram"
+    >
+      <i class="fab fa-telegram-plane text-2xl"></i>
+    </a>
+
+    <!-- Кнопка Наверх -->
+    <button
+      id="toTopBtn"
+      class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg opacity-0 transition-opacity duration-300"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+      <div
+        class="container mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center">
+          <div
+            class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-3"
+          >
+            SK
+          </div>
+          <span class="text-xl font-bold text-dark"
+            >Svarka<span class="text-secondary">Khujand</span></span
+          >
+        </div>
+
+        <nav class="hidden md:flex space-x-8">
+          <a href="#about" class="hover:text-secondary transition-colors"
+            >О компании</a
+          >
+          <a href="#services" class="hover:text-secondary transition-colors"
+            >Услуги</a
+          >
+          <a href="#gallery" class="hover:text-secondary transition-colors"
+            >Галерея</a
+          >
+          <a href="#testimonials" class="hover:text-secondary transition-colors"
+            >Отзывы</a
+          >
+          <a href="#faq" class="hover:text-secondary transition-colors">FAQ</a>
+          <a href="#contacts" class="hover:text-secondary transition-colors"
+            >Контакты</a
+          >
+        </nav>
+
+        <div class="flex items-center space-x-4">
+          <div class="flex border rounded-md overflow-hidden">
+            <button class="px-2 py-1 lang-active">RU</button>
+            <button class="px-2 py-1 bg-gray-100">TJ</button>
+          </div>
+          <button
+            class="bg-secondary text-white px-4 py-2 rounded-md hover:bg-orange-700 transition-colors hidden md:block"
+            onclick="openModal('orderModal')"
+          >
+            Заказать
+          </button>
+          <button class="md:hidden text-dark" id="mobileMenuBtn">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Мобильное меню -->
+      <div class="md:hidden bg-white shadow-lg hidden" id="mobileMenu">
+        <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+          <a href="#about" class="py-2 hover:text-secondary transition-colors"
+            >О компании</a
+          >
+          <a
+            href="#services"
+            class="py-2 hover:text-secondary transition-colors"
+            >Услуги</a
+          >
+          <a href="#gallery" class="py-2 hover:text-secondary transition-colors"
+            >Галерея</a
+          >
+          <a
+            href="#testimonials"
+            class="py-2 hover:text-secondary transition-colors"
+            >Отзывы</a
+          >
+          <a href="#faq" class="py-2 hover:text-secondary transition-colors"
+            >FAQ</a
+          >
+          <a
+            href="#contacts"
+            class="py-2 hover:text-secondary transition-colors"
+            >Контакты</a
+          >
+          <button
+            class="bg-secondary text-white px-4 py-2 rounded-md hover:bg-orange-700 transition-colors mt-4"
+            onclick="openModal('orderModal')"
+          >
+            Заказать
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section
+      class="relative bg-gradient-to-r from-blue-900 to-blue-700 text-white py-20 md:py-32"
+    >
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">
+          Svarka<span class="text-secondary">Khujand</span>
+        </h1>
+        <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto">
+          Сварочные работы и кованые изделия высшего качества с индивидуальным
+          подходом
+        </p>
+        <button
+          class="bg-secondary hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-md text-lg transition-colors"
+          onclick="openModal('orderModal')"
+        >
+          Оставить заявку
+        </button>
+      </div>
+    </section>
+
+    <!-- О компании -->
+    <section id="about" class="py-16 bg-light">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">О компании</h2>
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <p class="text-lg mb-6">
+              Компания "Svarka Khujand" уже более 15 лет предоставляет
+              профессиональные услуги в области сварочных работ и изготовления
+              кованых изделий. Мы сочетаем традиционные методы обработки металла
+              с современными технологиями.
+            </p>
+            <p class="text-lg mb-6">
+              Наша команда состоит из опытных мастеров, которые воплотят в жизнь
+              любые ваши идеи - от простых металлоконструкций до сложных
+              художественных изделий.
+            </p>
+            <div class="grid grid-cols-2 gap-6 mt-8">
+              <div class="text-center">
+                <div class="text-4xl font-bold text-primary">15+</div>
+                <div class="text-gray-600">лет опыта</div>
+              </div>
+              <div class="text-center">
+                <div class="text-4xl font-bold text-primary">1000+</div>
+                <div class="text-gray-600">проектов</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <img
+              src="https://picsum.photos/600/400?random=10"
+              alt="Мастер за сварочными работами"
+              class="rounded-lg shadow-lg"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Почему выбирают нас -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          Почему выбирают нас
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div
+            class="text-center p-6 rounded-lg bg-light hover:shadow-lg transition-shadow"
+          >
+            <div
+              class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-history text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Опыт</h3>
+            <p class="text-gray-600">
+              Более 15 лет успешной работы на рынке металлообработки
+            </p>
+          </div>
+          <div
+            class="text-center p-6 rounded-lg bg-light hover:shadow-lg transition-shadow"
+          >
+            <div
+              class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-award text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Качество</h3>
+            <p class="text-gray-600">
+              Используем только качественные материалы и современное
+              оборудование
+            </p>
+          </div>
+          <div
+            class="text-center p-6 rounded-lg bg-light hover:shadow-lg transition-shadow"
+          >
+            <div
+              class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-pencil-ruler text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Индивидуальный дизайн</h3>
+            <p class="text-gray-600">
+              Разрабатываем уникальные проекты согласно вашим пожеланиям
+            </p>
+          </div>
+          <div
+            class="text-center p-6 rounded-lg bg-light hover:shadow-lg transition-shadow"
+          >
+            <div
+              class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-shield-alt text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Гарантия</h3>
+            <p class="text-gray-600">
+              Предоставляем гарантию на все виды работ и изделия
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="py-16 bg-light">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Наши услуги</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="service-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300"
+          >
+            <img
+              src="https://picsum.photos/400/300?random=11"
+              alt="Сварочные работы"
+              class="w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Сварочные работы</h3>
+              <p class="text-gray-600 mb-4">
+                Профессиональные сварочные работы любой сложности для
+                промышленных и бытовых нужд.
+              </p>
+              <button
+                class="text-secondary font-semibold hover:underline"
+                onclick="openModal('orderModal')"
+              >
+                Заказать
+              </button>
+            </div>
+          </div>
+          <div
+            class="service-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300"
+          >
+            <img
+              src="https://picsum.photos/400/300?random=12"
+              alt="Кованые изделия"
+              class="w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Кованые изделия</h3>
+              <p class="text-gray-600 mb-4">
+                Художественная ковка: от элементов декора до функциональных
+                предметов интерьера.
+              </p>
+              <button
+                class="text-secondary font-semibold hover:underline"
+                onclick="openModal('orderModal')"
+              >
+                Заказать
+              </button>
+            </div>
+          </div>
+          <div
+            class="service-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300"
+          >
+            <img
+              src="https://picsum.photos/400/300?random=13"
+              alt="Решётки на окна"
+              class="w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Решётки на окна</h3>
+              <p class="text-gray-600 mb-4">
+                Защитные и декоративные решётки различных designs,
+                обеспечивающие безопасность.
+              </p>
+              <button
+                class="text-secondary font-semibold hover:underline"
+                onclick="openModal('orderModal')"
+              >
+                Заказать
+              </button>
+            </div>
+          </div>
+          <div
+            class="service-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300"
+          >
+            <img
+              src="https://picsum.photos/400/300?random=14"
+              alt="Перила и ограждения"
+              class="w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Перила и ограждения</h3>
+              <p class="text-gray-600 mb-4">
+                Элегантные и прочные перила для лестниц, балконов и террас.
+              </p>
+              <button
+                class="text-secondary font-semibold hover:underline"
+                onclick="openModal('orderModal')"
+              >
+                Заказать
+              </button>
+            </div>
+          </div>
+          <div
+            class="service-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300"
+          >
+            <img
+              src="https://picsum.photos/400/300?random=15"
+              alt="Ворота и калитки"
+              class="w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Ворота и калитки</h3>
+              <p class="text-gray-600 mb-4">
+                Въездные ворота и калитки различных конструкций и дизайнов.
+              </p>
+              <button
+                class="text-secondary font-semibold hover:underline"
+                onclick="openModal('orderModal')"
+              >
+                Заказать
+              </button>
+            </div>
+          </div>
+          <div
+            class="service-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300"
+          >
+            <img
+              src="https://picsum.photos/400/300?random=16"
+              alt="Навесы и козырьки"
+              class="w-full h-48 object-cover"
+              loading="lazy"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Навесы и козырьки</h3>
+              <p class="text-gray-600 mb-4">
+                Прочные и эстетичные навесы для автомобилей, входных групп и
+                террас.
+              </p>
+              <button
+                class="text-secondary font-semibold hover:underline"
+                onclick="openModal('orderModal')"
+              >
+                Заказать
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Галерея работ -->
+    <section id="gallery" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          Галерея наших работ
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://picsum.photos/300/300?random=20"
+              alt="Кованые ворота с элементами декора"
+              class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://picsum.photos/300/300?random=21"
+              alt="Металлические перила для лестницы"
+              class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://picsum.photos/300/300?random=22"
+              alt="Декоративная оконная решётка"
+              class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://picsum.photos/300/300?random=23"
+              alt="Кованый навес над входом"
+              class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://picsum.photos/300/300?random=24"
+              alt="Сварные ворота для гаража"
+              class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://picsum.photos/300/300?random=25"
+              alt="Металлическая беседка в саду"
+              class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://picsum.photos/300/300?random=26"
+              alt="Кованый забор с элементами ковки"
+              class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://picsum.photos/300/300?random=27"
+              alt="Сварные конструкции для производства"
+              class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="text-center mt-8">
+          <button
+            class="bg-primary text-white px-6 py-3 rounded-md hover:bg-blue-800 transition-colors"
+            onclick="openModal('orderModal')"
+          >
+            Закажите подобное изделие
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Цены -->
+    <section class="py-16 bg-light">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-6">Стоимость наших услуг</h2>
+        <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-8">
+          Стоимость рассчитывается индивидуально, в зависимости от сложности
+          проекта, используемых материалов и сроков выполнения
+        </p>
+        <button
+          class="bg-secondary text-white px-6 py-3 rounded-md hover:bg-orange-700 transition-colors"
+          onclick="openModal('consultModal')"
+        >
+          Получить бесплатную консультацию
+        </button>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="testimonials" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          Отзывы наших клиентов
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="testimonial-card bg-light p-6 rounded-lg">
+            <div class="flex items-center mb-4">
+              <div
+                class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden mr-4"
+              >
+                <img
+                  src="https://picsum.photos/100/100?random=30"
+                  alt="Александр Петров"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h4 class="font-semibold">Александр Петров</h4>
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600">
+              "Заказывал кованые ворота для загородного дома. Сделали быстро,
+              качественно, учли все пожелания. Очень доволен результатом!"
+            </p>
+          </div>
+          <div class="testimonial-card bg-light p-6 rounded-lg">
+            <div class="flex items-center mb-4">
+              <div
+                class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden mr-4"
+              >
+                <img
+                  src="https://picsum.photos/100/100?random=31"
+                  alt="Елена Иванова"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h4 class="font-semibold">Елена Иванова</h4>
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600">
+              "Заказывала перила для лестницы в новом доме. Сделали именно так,
+              как я хотела. Качество на высоте, монтаж быстрый и аккуратный."
+            </p>
+          </div>
+          <div class="testimonial-card bg-light p-6 rounded-lg">
+            <div class="flex items-center mb-4">
+              <div
+                class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden mr-4"
+              >
+                <img
+                  src="https://picsum.photos/100/100?random=32"
+                  alt="Дмитрий Смирнов"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h4 class="font-semibold">Дмитрий Смирнов</h4>
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600">
+              "Работаем с этой компанией уже несколько лет. Всегда качественные
+              сварочные работы и металлоконструкции. Рекомендую!"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 bg-light">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          Часто задаваемые вопросы
+        </h2>
+        <div class="max-w-3xl mx-auto">
+          <div
+            class="faq-item bg-white rounded-lg shadow-sm mb-4 overflow-hidden"
+          >
+            <button
+              class="w-full text-left p-6 flex justify-between items-center font-semibold text-lg"
+              onclick="toggleFaq(this)"
+            >
+              <span>Как долго изготавливаются кованые изделия?</span>
+              <i class="fas fa-chevron-down transition-transform"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="p-6 pt-0 text-gray-600">
+                Срок изготовления зависит от сложности изделия и текущей
+                загрузки производства. Простые изделия могут быть готовы в
+                течение 1-2 недель, сложные художественные работы могут занять
+                3-4 недели. Точные сроки обсуждаются при оформлении заказа.
+              </div>
+            </div>
+          </div>
+          <div
+            class="faq-item bg-white rounded-lg shadow-sm mb-4 overflow-hidden"
+          >
+            <button
+              class="w-full text-left p-6 flex justify-between items-center font-semibold text-lg"
+              onclick="toggleFaq(this)"
+            >
+              <span>Какие материалы вы используете в работе?</span>
+              <i class="fas fa-chevron-down transition-transform"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="p-6 pt-0 text-gray-600">
+                Мы работаем с качественным металлопрокатом: сталью, нержавеющей
+                сталью, алюминием. Для кованых изделий используем специальную
+                ковочную сталь. Все материалы имеют сертификаты качества. При
+                необходимости предоставляем антикоррозийную обработку и
+                покраску.
+              </div>
+            </div>
+          </div>
+          <div
+            class="faq-item bg-white rounded-lg shadow-sm mb-4 overflow-hidden"
+          >
+            <button
+              class="w-full text-left p-6 flex justify-between items-center font-semibold text-lg"
+              onclick="toggleFaq(this)"
+            >
+              <span>Возможно ли изготовление по индивидуальному проекту?</span>
+              <i class="fas fa-chevron-down transition-transform"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="p-6 pt-0 text-gray-600">
+                Да, мы специализируемся на индивидуальных проектах. Наши
+                дизайнеры разработают эскиз согласно вашим пожеланиям, или вы
+                можете предоставить свой готовый проект. Мы воплотим в металле
+                любую идею!
+              </div>
+            </div>
+          </div>
+          <div
+            class="faq-item bg-white rounded-lg shadow-sm mb-4 overflow-hidden"
+          >
+            <button
+              class="w-full text-left p-6 flex justify-between items-center font-semibold text-lg"
+              onclick="toggleFaq(this)"
+            >
+              <span>Вы предоставляете гарантию на изделия?</span>
+              <i class="fas fa-chevron-down transition-transform"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="p-6 pt-0 text-gray-600">
+                Да, мы предоставляем гарантию на все наши изделия и работы.
+                Гарантийный срок зависит от типа изделия и условий эксплуатации,
+                обычно составляет от 1 до 3 лет. Подробности гарантии
+                прописываются в договоре.
+              </div>
+            </div>
+          </div>
+          <div
+            class="faq-item bg-white rounded-lg shadow-sm mb-4 overflow-hidden"
+          >
+            <button
+              class="w-full text-left p-6 flex justify-between items-center font-semibold text-lg"
+              onclick="toggleFaq(this)"
+            >
+              <span>Работаете ли вы с юридическими лицами?</span>
+              <i class="fas fa-chevron-down transition-transform"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="p-6 pt-0 text-gray-600">
+                Да, мы работаем как с физическими, так и с юридическими лицами.
+                Для организаций предоставляем все необходимые бухгалтерские
+                документы, заключаем договоры, возможна работа по безналичному
+                расчету.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Наши контакты</h2>
+        <div class="grid md:grid-cols-2 gap-12">
+          <div>
+            <div class="mb-8">
+              <h3 class="text-xl font-semibold mb-4">Контактная информация</h3>
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div
+                    class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white mr-4"
+                  >
+                    <i class="fas fa-phone"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold">Телефон</p>
+                    <a
+                      href="tel:+79261234567"
+                      class="text-gray-600 hover:text-primary"
+                      >+992 (92) 707-33-23</a
+                    >
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white mr-4"
+                  >
+                    <i class="fab fa-whatsapp"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold">WhatsApp</p>
+                    <a
+                      href="https://wa.me/992927073323"
+                      class="text-gray-600 hover:text-primary"
+                      >+992 (92) 707-33-23</a
+                    >
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white mr-4"
+                  >
+                    <i class="fab fa-telegram"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold">Telegram</p>
+                    <a
+                      href="https://t.me/svarkakhujand"
+                      class="text-gray-600 hover:text-primary"
+                      >@svarkakhujand</a
+                    >
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white mr-4"
+                  >
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold">Адрес</p>
+                    <p class="text-gray-600">г. Бустон (Чкаловск)</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white mr-4"
+                  >
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold">Режим работы</p>
+                    <p class="text-gray-600">
+                      Пн-Пт: 9:00-18:00, Сб: 10:00-16:00, Вс: выходной
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button
+              class="bg-secondary text-white px-6 py-3 rounded-md hover:bg-orange-700 transition-colors w-full"
+              onclick="openModal('callbackModal')"
+            >
+              Заказать звонок
+            </button>
+          </div>
+          <div>
+            <div class="bg-gray-200 h-80 rounded-lg overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.372949996571!2d37.61729931585938!3d55.75582668055256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5a738fa419%3A0x7c347d506f527151!2z0JrRgNCw0YHQvdCw0Y8g0YHRgtGA0L7QutCw!5e0!3m2!1sru!2sru!4v1642345678901!5m2!1sru!2sru"
+                width="100%"
+                height="100%"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-dark text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <div class="flex items-center mb-6">
+              <div
+                class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-3"
+              >
+                MP
+              </div>
+              <span class="text-xl font-bold"
+                >Svarka<span class="text-secondary">Khujand</span></span
+              >
+            </div>
+            <p class="text-gray-400 mb-6">
+              Профессиональные сварочные работы и изготовление кованых изделий с
+              2008 года.
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-vk text-xl"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-instagram text-xl"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-facebook text-xl"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-6">Быстрые ссылки</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#about"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >О компании</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Услуги</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#gallery"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Галерея работ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#testimonials"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Отзывы</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#faq"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >FAQ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contacts"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Контакты</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-6">Наши услуги</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#services"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Сварочные работы</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Кованые изделия</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Решётки на окна</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Перила и ограждения</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Ворота и калитки</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Навесы и козырьки</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400"
+        >
+          <p>&copy; 2025 Svarka Khujand. Все права защищены.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Модальное окно заказа -->
+    <div
+      id="orderModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"
+    >
+      <div class="bg-white rounded-lg p-6 m-4 max-w-md w-full">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-semibold">Оставить заявку</h3>
+          <button
+            onclick="closeModal('orderModal')"
+            class="text-gray-500 hover:text-gray-700"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form id="orderForm">
+          <div class="mb-4">
+            <label for="name" class="block text-gray-700 mb-2">Ваше имя</label>
+            <input
+              type="text"
+              id="name"
+              class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              required
+            />
+          </div>
+          <div class="mb-4">
+            <label for="phone" class="block text-gray-700 mb-2">Телефон</label>
+            <input
+              type="tel"
+              id="phone"
+              class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              required
+            />
+          </div>
+          <div class="mb-4">
+            <label for="service" class="block text-gray-700 mb-2">Услуга</label>
+            <select
+              id="service"
+              class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+              <option value="сварочные работы">Сварочные работы</option>
+              <option value="кованые изделия">Кованые изделия</option>
+              <option value="решётки">Решётки на окна</option>
+              <option value="перила">Перила и ограждения</option>
+              <option value="ворота">Ворота и калитки</option>
+              <option value="навесы">Навесы и козырьки</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label for="message" class="block text-gray-700 mb-2"
+              >Сообщение</label
+            >
+            <textarea
+              id="message"
+              rows="4"
+              class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-secondary text-white py-3 rounded-md hover:bg-orange-700 transition-colors"
+          >
+            Отправить заявку
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Модальное окно заказа звонка -->
+    <div
+      id="callbackModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"
+    >
+      <div class="bg-white rounded-lg p-6 m-4 max-w-md w-full">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-semibold">Заказать звонок</h3>
+          <button
+            onclick="closeModal('callbackModal')"
+            class="text-gray-500 hover:text-gray-700"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form id="callbackForm">
+          <div class="mb-4">
+            <label for="callbackName" class="block text-gray-700 mb-2"
+              >Ваше имя</label
+            >
+            <input
+              type="text"
+              id="callbackName"
+              class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              required
+            />
+          </div>
+          <div class="mb-6">
+            <label for="callbackPhone" class="block text-gray-700 mb-2"
+              >Телефон</label
+            >
+            <input
+              type="tel"
+              id="callbackPhone"
+              class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-secondary text-white py-3 rounded-md hover:bg-orange-700 transition-colors"
+          >
+            Заказать звонок
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Модальное окно консультации -->
+    <div
+      id="consultModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"
+    >
+      <div class="bg-white rounded-lg p-6 m-4 max-w-md w-full">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-semibold">Бесплатная консультация</h3>
+          <button
+            onclick="closeModal('consultModal')"
+            class="text-gray-500 hover:text-gray-700"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form id="consultForm">
+          <div class="mb-4">
+            <label for="consultName" class="block text-gray-700 mb-2"
+              >Ваше имя</label
+            >
+            <input
+              type="text"
+              id="consultName"
+              class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              required
+            />
+          </div>
+          <div class="mb-6">
+            <label for="consultPhone" class="block text-gray-700 mb-2"
+              >Телефон</label
+            >
+            <input
+              type="tel"
+              id="consultPhone"
+              class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-secondary text-white py-3 rounded-md hover:bg-orange-700 transition-colors"
+          >
+            Получить консультацию
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script>
+      // Показ/скрытие модальных окон
+      function openModal(id) {
+        document.getElementById(id).classList.remove("hidden");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.add("hidden");
+      }
+
+      // Мобильное меню
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Кнопка Наверх
+      const toTopBtn = document.getElementById("toTopBtn");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          toTopBtn.classList.remove("opacity-0");
+          toTopBtn.classList.add("opacity-100");
+        } else {
+          toTopBtn.classList.remove("opacity-100");
+          toTopBtn.classList.add("opacity-0");
+        }
+      });
+      toTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // FAQ
+      function toggleFaq(button) {
+        const item = button.parentElement;
+        item.classList.toggle("faq-active");
+        const icon = button.querySelector("i");
+        icon.classList.toggle("fa-chevron-down");
+        icon.classList.toggle("fa-chevron-up");
+      }
+
+      // Пример отправки форм (можно адаптировать под backend)
+      document.getElementById("orderForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Заявка отправлена!");
+        closeModal("orderModal");
+        e.target.reset();
+      });
+      document
+        .getElementById("callbackForm")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          alert("Звонок заказан!");
+          closeModal("callbackModal");
+          e.target.reset();
+        });
+      document.getElementById("consultForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Консультация назначена!");
+        closeModal("consultModal");
+        e.target.reset();
+      });
+    </script>
+  </body>
+</html>
